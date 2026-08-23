@@ -16,7 +16,7 @@
 <meta property='og:description' content="为什么妳要想不开去用 NixOS 呢">
 <meta property='og:url' content='https://rikka.im/post/the-nixos-life-hack/'>
 <meta property='og:site_name' content='Rikkaの小小窝'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='软件' /><meta property='article:tag' content='教程' /><meta property='article:published_time' content='2026-08-23T15:14:57&#43;08:00'/><meta property='article:modified_time' content='2026-08-23T16:00:41&#43;08:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='软件' /><meta property='article:tag' content='教程' /><meta property='article:published_time' content='2026-08-23T15:14:57&#43;08:00'/><meta property='article:modified_time' content='2026-08-23T16:05:40&#43;08:00'/>
 <meta name="twitter:title" content="NixOS 邪修小窍门">
 <meta name="twitter:description" content="为什么妳要想不开去用 NixOS 呢">
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -550,6 +550,7 @@
 </span><span class="lnt">40
 </span><span class="lnt">41
 </span><span class="lnt">42
+</span><span class="lnt">43
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-nix" data-lang="nix"><span class="line"><span class="cl"><span class="p">{</span> <span class="n">pkgs</span><span class="o">,</span> <span class="o">...</span> <span class="p">}:</span>
@@ -558,7 +559,8 @@
 </span></span><span class="line"><span class="cl">  <span class="n">systemd</span><span class="o">.</span><span class="n">services</span><span class="o">.</span><span class="n">vfio-bind-05001</span> <span class="o">=</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="n">description</span> <span class="o">=</span> <span class="s2">&#34;Bind 0000:05:00.1 to vfio-pci&#34;</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl">    <span class="n">wantedBy</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">&#34;multi-user.target&#34;</span> <span class="p">];</span>
-</span></span><span class="line"><span class="cl">    <span class="c1"># sys-devices-pci0000:00-0000:00:03.0-0000:05:00.1-net-enp5s0v0.device 改为你实际的设备，上下文中的 0000:05:00.1 和 05001 同理</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># sys-devices-pci0000:00-0000:00:03.0-0000:05:00.1-net-enp5s0v0.device</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># 改为你实际的设备，上下文中的 0000:05:00.1 和 05001 同理</span>
 </span></span><span class="line"><span class="cl">    <span class="n">after</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">&#34;sys-devices-pci0000:00-0000:00:03.0-0000:05:00.1-net-enp5s0v0.device&#34;</span> <span class="p">];</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="n">serviceConfig</span> <span class="o">=</span> <span class="p">{</span>
@@ -566,7 +568,7 @@
 </span></span><span class="line"><span class="cl">      <span class="n">ExecStart</span> <span class="o">=</span> <span class="n">pkgs</span><span class="o">.</span><span class="n">writeShellScript</span> <span class="s2">&#34;bind-vfio&#34;</span> <span class="s1">&#39;&#39;
 </span></span></span><span class="line"><span class="cl"><span class="s1">        DEV=&#34;0000:05:00.1&#34;
 </span></span></span><span class="line"><span class="cl"><span class="s1">
-</span></span></span><span class="line"><span class="cl"><span class="s1">        # 每 0.1s 轮训，5s 后设备未出现则中止
+</span></span></span><span class="line"><span class="cl"><span class="s1">        # 每 0.1s 轮询，5s 后设备未出现则中止
 </span></span></span><span class="line"><span class="cl"><span class="s1">        for i in $(seq 1 50); do
 </span></span></span><span class="line"><span class="cl"><span class="s1">          if [ -e /sys/bus/pci/devices/$DEV ]; then
 </span></span></span><span class="line"><span class="cl"><span class="s1">            break
@@ -716,7 +718,7 @@
 
 
         <span>
-            最后修改于 2026-08-23 16:00 &#43;0800
+            最后修改于 2026-08-23 16:05 &#43;0800
         </span>
     </section></footer>
 
